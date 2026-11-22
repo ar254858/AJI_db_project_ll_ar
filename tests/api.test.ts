@@ -149,14 +149,11 @@ describe('API Sklepu Internetowego - Testy Integracyjne', () => {
       });
 
     const orderId = orderRes.body._id;
-
-    // Anulujemy zamówienie (NIEZATWIERDZONE -> ANULOWANE jest dozwolone)
     const cancelRes = await request(app)
       .patch(`/orders/${orderId}/status`)
       .send({ status: statusCancelledId });
     expect(cancelRes.status).toBe(200);
 
-    // Próba zatwierdzenia anulowanego zamówienia (ANULOWANE -> ZATWIERDZONE jest zabronione)
     const invalidRes = await request(app)
       .patch(`/orders/${orderId}/status`)
       .send({ status: statusConfirmedId });
@@ -173,7 +170,6 @@ describe('API Sklepu Internetowego - Testy Integracyjne', () => {
       category: new mongoose.Types.ObjectId(categoryId)
     });
 
-    // Składamy zamówienie przy cenie 400
     const orderRes = await request(app)
       .post('/orders')
       .send({
@@ -184,13 +180,11 @@ describe('API Sklepu Internetowego - Testy Integracyjne', () => {
       });
     const orderId = orderRes.body._id;
 
-    // Aktualizujemy cenę produktu w sklepie na 650
     const patchRes = await request(app)
       .patch(`/products/${prod._id}`)
       .send({ unitPrice: 650 });
     expect(patchRes.status).toBe(200);
 
-    // Pobieramy wcześniej złożone zamówienie i sprawdzamy, czy cena została 400
     const getOrderRes = await request(app).get(`/orders/${orderId}`);
     expect(getOrderRes.status).toBe(200);
     expect(getOrderRes.body.items[0].unitPrice).toBe(400);
