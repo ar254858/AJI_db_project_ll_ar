@@ -1,27 +1,33 @@
-import Order from '../models/Order.js';
+import { Types } from 'mongoose';
+import Order, { IOrder } from '../models/Order.js';
+
+interface OrderUpdateFields {
+  status: Types.ObjectId;
+  confirmedAt?: Date;
+}
 
 export const orderRepository = {
-  async findAll(filter = {}) {
+  async findAll(filter: Record<string, unknown> = {}) {
     return Order.find(filter)
       .populate('status')
       .populate('items.product');
   },
 
-  async findById(id) {
+  async findById(id: string) {
     return Order.findById(id)
       .populate('status')
       .populate('items.product');
   },
 
-  async create(orderData) {
+  async create(orderData: Partial<IOrder>) {
     const created = await Order.create(orderData);
     return Order.findById(created._id)
       .populate('status')
       .populate('items.product');
   },
 
-  async updateStatus(id, statusId, confirmedAt) {
-    const updateFields = { status: statusId };
+  async updateStatus(id: string, statusId: Types.ObjectId, confirmedAt?: Date) {
+    const updateFields: OrderUpdateFields = { status: statusId };
     if (confirmedAt !== undefined) {
       updateFields.confirmedAt = confirmedAt;
     }

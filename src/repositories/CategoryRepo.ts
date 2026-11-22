@@ -5,7 +5,7 @@ export const categoryRepository = {
     return Category.find();
   },
 
-  async findById(id) {
+  async findById(id: string) {
     return Category.findById(id);
   }
 };
