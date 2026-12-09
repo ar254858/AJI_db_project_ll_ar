@@ -21,7 +21,7 @@ export function errorHandler(err: any, req: Request, res: Response, next: NextFu
   }
 
   const status: number = err.statusCode || StatusCodes.INTERNAL_SERVER_ERROR;
-  const detail: string = err.statusCode ? err.detail : 'Wystąpił nieoczekiwany błąd serwera.';
+  const detail: string = err.statusCode ? err.detail : 'Blad';
 
   const problemDetails: ProblemDetails = {
     type: 'about:blank',

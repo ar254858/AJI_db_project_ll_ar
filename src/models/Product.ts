@@ -1,6 +1,6 @@
 import mongoose, { Schema, Types } from 'mongoose';
 
-export interface IProduct {
+export interface ProductI {
   name: string;
   description: string;
   unitPrice: number;
@@ -8,11 +8,11 @@ export interface IProduct {
   category: Types.ObjectId;
 }
 
-const productSchema = new Schema<IProduct>({
+const productSchema = new Schema<ProductI>({
   name: { type: String, required: true, trim: true },
   description: { type: String, required: true, trim: true },
-  unitPrice: { type: Number, required: true, min: 0.01 },
-  unitWeight: { type: Number, required: true, min: 0.01 },
+  unitPrice: { type: Number, required: true },
+  unitWeight: { type: Number, required: true },
   category: {
     type: Schema.Types.ObjectId,
     ref: 'Category',
@@ -20,4 +20,4 @@ const productSchema = new Schema<IProduct>({
   }
 });
 
-export default mongoose.model<IProduct>('Product', productSchema);
+export default mongoose.model<ProductI>('Product', productSchema);

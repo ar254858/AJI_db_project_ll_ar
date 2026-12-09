@@ -52,7 +52,7 @@ export const orderService = {
   async getOrderById(id: string) {
     const order = await orderRepository.findById(id);
     if (!order) {
-      throw new AppError(StatusCodes.NOT_FOUND, `Zamówienie o ID ${id} nie istnieje.`);
+      throw new AppError(StatusCodes.NOT_FOUND, `Zamówienie o id: ${id} nie istnieje.`);
     }
     return order;
   },

@@ -1,11 +1,7 @@
 import { Types } from 'mongoose';
-import Product, { IProduct } from '../models/Product.js';
+import Product, { ProductI } from '../models/Product.js';
 
-type CreateProductInput = Omit<IProduct, 'category'> & {
-  category: Types.ObjectId | string;
-};
-
-type UpdateProductInput = Partial<CreateProductInput>;
+type UpdateProductInput = Partial<ProductI>; //partial zeby dalo sie przekazywac tylko jedna wartosc do update
 
 export const productRepository = {
   async findAll() {
@@ -20,7 +16,7 @@ export const productRepository = {
     return Product.find({ _id: { $in: ids } });
   },
 
-  async create(productData: CreateProductInput) {
+  async create(productData: ProductI) {
     const created = await Product.create(productData);
     return created.populate('category');
   },

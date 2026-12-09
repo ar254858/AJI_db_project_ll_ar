@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { StatusCodes } from 'http-status-codes';
-import { orderService } from '../managers/OrderManager.js';
+import { orderService } from '../services/OrderService.js';
 
 const orderController = Router();
 

@@ -1,5 +1,5 @@
 import { Types } from 'mongoose';
-import Order, { IOrder } from '../models/Order.js';
+import Order, { OrderI } from '../models/Order.js';
 
 interface OrderUpdateFields {
   status: Types.ObjectId;
@@ -19,7 +19,7 @@ export const orderRepository = {
       .populate('items.product');
   },
 
-  async create(orderData: Partial<IOrder>) {
+  async create(orderData: Partial<OrderI>) {
     const created = await Order.create(orderData);
     return Order.findById(created._id)
       .populate('status')

@@ -1,11 +1,16 @@
 import mongoose, { Schema } from 'mongoose';
 
-export interface ICategory {
+export interface Category {
   name: string;
 }
 
-const categorySchema = new Schema<ICategory>({
-  name: { type: String, required: true, unique: true, trim: true }
+const categorySchema = new Schema<Category>({
+  name: { 
+    type: String, 
+    required: true, 
+    unique: true, 
+    trim: true 
+  }
 });
 
-export default mongoose.model<ICategory>('Category', categorySchema);
+export default mongoose.model<Category>('Category', categorySchema);

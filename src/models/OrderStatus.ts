@@ -2,11 +2,11 @@ import mongoose, { Schema } from 'mongoose';
 
 export type OrderStatusName = 'NIEZATWIERDZONE' | 'ZATWIERDZONE' | 'ANULOWANE' | 'ZREALIZOWANE';
 
-export interface IOrderStatus {
+export interface OrderStatus {
   name: OrderStatusName;
 }
 
-const orderStatusSchema = new Schema<IOrderStatus>({
+const orderStatusSchema = new Schema<OrderStatus>({
   name: {
     type: String,
     required: true,
@@ -15,4 +15,4 @@ const orderStatusSchema = new Schema<IOrderStatus>({
   }
 });
 
-export default mongoose.model<IOrderStatus>('OrderStatus', orderStatusSchema);
+export default mongoose.model<OrderStatus>('OrderStatus', orderStatusSchema);

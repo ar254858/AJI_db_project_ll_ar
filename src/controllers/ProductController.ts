@@ -1,12 +1,13 @@
 import { Router } from 'express';
 import { StatusCodes } from 'http-status-codes';
-import { productService } from '../managers/ProductManager.js';
+import { productManager } from '../services/ProductService.js';
+import { seoService } from '../services/SeoService.js';
 
 const productController = Router();
 
 productController.get('/', async (req, res, next) => {
   try {
-    const products = await productService.getAllProducts();
+    const products = await productManager.getAllProducts();
     res.status(StatusCodes.OK).json(products);
   } catch (err) {
     next(err);
@@ -15,7 +16,7 @@ productController.get('/', async (req, res, next) => {
 
 productController.get('/:id', async (req, res, next) => {
   try {
-    const product = await productService.getProductById(req.params.id as string);
+    const product = await productManager.getProductById(req.params.id as string);
     res.status(StatusCodes.OK).json(product);
   } catch (err) {
     next(err);
@@ -24,7 +25,7 @@ productController.get('/:id', async (req, res, next) => {
 
 productController.post('/', async (req, res, next) => {
   try {
-    const created = await productService.createProduct(req.body);
+    const created = await productManager.createProduct(req.body);
     res.status(StatusCodes.CREATED).json(created);
   } catch (err) {
     next(err);
@@ -33,8 +34,17 @@ productController.post('/', async (req, res, next) => {
 
 productController.patch('/:id', async (req, res, next) => {
   try {
-    const updated = await productService.updateProduct(req.params.id as string, req.body);
+    const updated = await productManager.updateProduct(req.params.id as string, req.body);
     res.status(StatusCodes.OK).json(updated);
+  } catch (err) {
+    next(err);
+  }
+});
+
+productController.post('/:id/seo-description', async (req, res, next) => {
+  try {
+    const result = await seoService.generateSeoDescription(req.params.id as string);
+    res.status(StatusCodes.OK).json(result);
   } catch (err) {
     next(err);
   }

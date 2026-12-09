@@ -4,7 +4,7 @@ import { productRepository } from '../repositories/ProductRepo.js';
 import { categoryRepository } from '../repositories/CategoryRepo.js';
 import { AppError } from '../exceptions/AppError.js';
 
-interface CreateProductPayload {
+interface CreateProduct {
   name: string;
   description: string;
   unitPrice: number;
@@ -12,7 +12,7 @@ interface CreateProductPayload {
   category: string;
 }
 
-interface UpdateProductPayload {
+interface UpdateProduct {
   _id?: unknown;
   id?: unknown;
   name?: string;
@@ -22,7 +22,7 @@ interface UpdateProductPayload {
   category?: string;
 }
 
-export const productService = {
+export const productManager = {
   async getAllProducts() {
     return productRepository.findAll();
   },
@@ -30,13 +30,13 @@ export const productService = {
   async getProductById(id: string) {
     const product = await productRepository.findById(id);
     if (!product) {
-      throw new AppError(StatusCodes.NOT_FOUND, `Produkt o ID ${id} nie istnieje.`);
+      throw new AppError(StatusCodes.NOT_FOUND, `Produkt o id: ${id} nie istnieje.`);
     }
     return product;
   },
 
-  async createProduct(payload: CreateProductPayload) {
-    const { name, description, unitPrice, unitWeight, category } = payload;
+  async createProduct(body: CreateProduct) {
+    const { name, description, unitPrice, unitWeight, category } = body;
 
     if (!name || typeof name !== 'string' || name.trim() === '') {
       throw new AppError(StatusCodes.UNPROCESSABLE_ENTITY, 'Nazwa produktu nie może być pusta.', 'name');
@@ -64,12 +64,12 @@ export const productService = {
       description: description.trim(),
       unitPrice,
       unitWeight,
-      category
+      category: new mongoose.Types.ObjectId(category)
     });
   },
 
-  async updateProduct(id: string, payload: UpdateProductPayload) {
-    const { _id, id: bodyId, ...updateData } = payload;
+  async updateProduct(id: string, body: UpdateProduct) {
+    const { _id, id: bodyId, ...updateData } = body;
 
     if ('name' in updateData && (typeof updateData.name !== 'string' || updateData.name.trim() === '')) {
       throw new AppError(StatusCodes.UNPROCESSABLE_ENTITY, 'Nazwa produktu nie może być pusta.', 'name');
@@ -93,9 +93,13 @@ export const productService = {
       }
     }
 
-    const updated = await productRepository.updateById(id, updateData);
+    const { category, ...rest } = updateData;
+    const updated = await productRepository.updateById(id, {
+      ...rest,
+      ...(category ? { category: new mongoose.Types.ObjectId(category) } : {})
+    });
     if (!updated) {
-      throw new AppError(StatusCodes.NOT_FOUND, `Produkt o ID ${id} nie istnieje.`);
+      throw new AppError(StatusCodes.NOT_FOUND, `Produkt o id: ${id} nie istnieje.`);
     }
     return updated;
   }

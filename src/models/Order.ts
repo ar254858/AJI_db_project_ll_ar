@@ -1,28 +1,32 @@
 import mongoose, { Schema, Types } from 'mongoose';
 
-export interface IOrderItem {
+export interface OrderItemEmbed {
   product: Types.ObjectId;
   quantity: number;
   unitPrice: number;
 }
 
-export interface IOrder {
+export interface OrderI {
   createdAt: Date;
   confirmedAt: Date | null;
   status: Types.ObjectId;
   username: string;
   email: string;
   phone: string;
-  items: IOrderItem[];
+  items: OrderItemEmbed[];
 }
 
-const orderItemSchema = new Schema<IOrderItem>({
-  product: { type: Schema.Types.ObjectId, ref: 'Product', required: true },
-  quantity: { type: Number, required: true, min: 1 },
-  unitPrice: { type: Number, required: true, min: 0.01 }
+const orderItemSchema = new Schema<OrderItemEmbed>({
+  product: { 
+    type: Schema.Types.ObjectId, 
+    ref: 'Product', 
+    required: true 
+  },
+  quantity: { type: Number, required: true },
+  unitPrice: { type: Number, required: true } //historyczna cena w trakcie zakupu
 }, { _id: false });
 
-const orderSchema = new Schema<IOrder>({
+const orderSchema = new Schema<OrderI>({
   createdAt: { type: Date, default: Date.now, required: true },
   confirmedAt: { type: Date, default: null },
   status: {
@@ -36,4 +40,4 @@ const orderSchema = new Schema<IOrder>({
   items: { type: [orderItemSchema], required: true }
 });
 
-export default mongoose.model<IOrder>('Order', orderSchema);
+export default mongoose.model<OrderI>('Order', orderSchema);
